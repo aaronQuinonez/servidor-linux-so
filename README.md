@@ -1,6 +1,6 @@
-# Laboratorio de Sistemas Operativos
+# Trabajo final de Sistemas Operativos
 
-El flujo configura Ubuntu Server 22.04 con 2 vCPU, 1024 MiB de RAM y un disco dinámico de 15 GiB. Vagrant publica SSH en la interfaz local del host y monta `resultados/` en el invitado. VirtualBox guarda las nuevas VM en `vms/`. La box y los temporales de Vagrant se descargan en `.vagrant_home/`, dentro del proyecto en `/home`.
+El proyecto final del curso implementa un servidor Ubuntu 22.04 y analiza su comportamiento bajo cargas de CPU, memoria y entrada/salida. El flujo automatizado configura la VM con 2 vCPU, 1024 MiB de RAM y un disco dinámico de 15 GiB. Vagrant publica SSH en la interfaz local del host y monta `resultados/` en el invitado. VirtualBox guarda las nuevas VM en `vms/`. La box y los temporales de Vagrant se descargan en `.vagrant_home/`, dentro del proyecto en `/home`.
 
 Los scripts generan `resultados/` durante la ejecución local. Para arrancar una VM ya aprovisionada, usa `VAGRANT_HOME="$PWD/.vagrant_home" vagrant up --no-provision`.
 
@@ -12,7 +12,7 @@ Desde una terminal del host, como usuario normal, con conexión a los repositori
 ./run_all.sh --install-host
 ```
 
-La opción instala paquetes mediante APT. Cuando faltan las herramientas, añade los repositorios firmados de Oracle y HashiCorp. VirtualBox 7.2 admite el kernel 7.0 del host desde la versión 7.2.8. El laboratorio descarga la box oficial Jammy desde Canonical y verifica su SHA-256. [VirtualBox 7.2.8](https://download.virtualbox.org/virtualbox/7.2.8/UserManual.pdf#page=475) · [Instalación de Vagrant](https://developer.hashicorp.com/vagrant/install) · [Imágenes de Ubuntu Jammy](https://cloud-images.ubuntu.com/jammy/current/)
+La opción instala paquetes mediante APT. Cuando faltan las herramientas, añade los repositorios firmados de Oracle y HashiCorp. VirtualBox 7.2 admite el kernel 7.0 del host desde la versión 7.2.8. El script descarga la box oficial Jammy desde Canonical y verifica su SHA-256. [VirtualBox 7.2.8](https://download.virtualbox.org/virtualbox/7.2.8/UserManual.pdf#page=475) · [Instalación de Vagrant](https://developer.hashicorp.com/vagrant/install) · [Imágenes de Ubuntu Jammy](https://cloud-images.ubuntu.com/jammy/current/)
 
 La box oficial trae un VMDK dinámico de 40 GiB. El orquestador apaga brevemente la VM para copiar la raíz a un VDI dinámico de 15 GiB mediante `qemu-img`, incluido en `qemu-utils`. Conserva el VMDK original en `vms/` como respaldo y valida el tamaño por SSH. Si falla el arranque con el VDI, vuelve a conectar el original.
 
