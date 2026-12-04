@@ -1,0 +1,14 @@
+/.vagrant/
+/.vagrant_home/
+/vms/
+/resultados/*
+!/resultados/.gitkeep
+/__pycache__/
+__pycache__/
+*-console.log
+/entregables/
+/*.pdf
+*.docx
+*.vdi
+*.vmdk
+*.box
